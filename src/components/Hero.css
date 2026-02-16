@@ -1,0 +1,219 @@
+.hero-section {
+    padding-top: 6rem;
+    /* Reduced from 10rem */
+    padding-bottom: 4rem;
+    /* Reduced from 8rem */
+    margin-bottom: 6rem;
+    /* Replaces the external spacer div */
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1.5rem;
+    /* Reduced from 4rem for mobile */
+    align-items: start;
+    /* Content aligns to top */
+}
+
+@media (min-width: 1024px) {
+    .hero-grid {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 2rem;
+    }
+}
+
+.hero-title-col {
+    grid-column: span 12;
+}
+
+@media (min-width: 1024px) {
+    .hero-title-col {
+        grid-column: span 6;
+        /* Balanced split 6-6 */
+    }
+}
+
+.hero-title {
+    font-size: 3rem;
+    /* 48px (3rem) per reference */
+    font-weight: 500;
+    /* Reduced from 600 */
+    letter-spacing: -0.025em;
+    line-height: 1.1;
+    white-space: nowrap;
+    /* Force single line */
+}
+
+@media (min-width: 768px) {
+    .hero-title {
+        font-size: 3rem;
+        /* Stay at 48px or slightly larger if needed, but ref is 48px */
+    }
+}
+
+@media (min-width: 1024px) {
+    .hero-title {
+        font-size: 3rem;
+        /* 48px fixed size */
+    }
+}
+
+.hero-content-col {
+    grid-column: span 12;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    /* Reduced from 2rem */
+}
+
+@media (min-width: 1024px) {
+    .hero-content-col {
+        grid-column: span 6;
+        /* Balanced split 6-6 */
+        padding-left: 3rem;
+    }
+}
+
+/* Image Wrapper */
+.image-wrapper {
+    position: relative;
+    width: 240px;
+    height: 240px;
+    /* Fixed grid size */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-left: 0;
+}
+
+.image-grid-bg {
+    position: absolute;
+    inset: 0;
+    /* Fill wrapper exactly */
+    z-index: 0;
+    pointer-events: none;
+}
+
+.profile-image-container {
+    position: relative;
+    z-index: 10;
+    margin: 0;
+}
+
+.profile-image {
+    width: 80px;
+    height: 120px;
+    object-fit: cover;
+    border-radius: 1rem;
+    /* 16px */
+    box-shadow: 0 10px 20px -6px rgba(0, 0, 0, 0.25);
+    filter: brightness(0.9) contrast(1.1) grayscale(0.1);
+}
+
+/* Info Blocks */
+.info-row {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 1rem;
+    align-items: flex-start;
+}
+
+@media (min-width: 768px) {
+    .info-row {
+        grid-template-columns: 100px 1fr;
+        /* Reduced label column width */
+        gap: 2rem;
+    }
+}
+
+.info-label {
+    color: var(--text-primary);
+    font-weight: 500;
+    /* Match reference weight 500 (or 400 visually distinct) */
+    font-size: 1rem;
+    /* 16px */
+}
+
+.info-text {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    font-size: 1rem;
+    /* 16px */
+    color: var(--text-secondary);
+    line-height: 1.5;
+    font-weight: 400;
+}
+
+.info-text p {
+    margin: 0;
+}
+
+@media (min-width: 768px) {
+    .info-text {
+        font-size: 1rem;
+        /* Keep distinct but small */
+    }
+}
+
+.text-highlight {
+    color: #e4e4e7;
+    /* zinc-200 */
+}
+
+.separator {
+    height: 2px;
+    width: 100%;
+    background-color: var(--text-secondary);
+    opacity: 1;
+}
+
+/* Animations */
+@keyframes slideUpFade {
+    0% {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes scaleWidth {
+    0% {
+        transform: scaleX(0);
+    }
+
+    100% {
+        transform: scaleX(1);
+    }
+}
+
+.hero-title {
+    opacity: 0;
+    /* meaningful start state */
+    animation: slideUpFade 0.8s ease-out forwards;
+}
+
+.image-wrapper {
+    opacity: 0;
+    animation: slideUpFade 0.8s ease-out 0.2s forwards;
+}
+
+.info-row {
+    opacity: 0;
+    animation: slideUpFade 0.8s ease-out 0.4s forwards;
+}
+
+/* Stagger the bio heavier if desired, but both share class .info-row */
+/* We can target the second info-row specifically if we want distinct timing */
+/* .hero-content-col > .info-row:nth-last-child(1) { animation-delay: 0.6s; } */
+
+.separator {
+    transform-origin: left;
+    transform: scaleX(0);
+    animation: scaleWidth 0.8s ease-out 0.5s forwards;
+}

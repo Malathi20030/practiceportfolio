@@ -1,0 +1,19 @@
+
+.scroll-reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  margin-bottom: 8rem; /* Replaces the hardcoded spacer divs */
+}
+
+.scroll-reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Optional: Staggered delay for children if needed */
+/* 
+.scroll-reveal.is-visible > * {
+  ... 
+} 
+*/

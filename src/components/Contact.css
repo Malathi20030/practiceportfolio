@@ -1,0 +1,26 @@
+.contact-link {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 1rem;
+    text-decoration: none;
+    color: var(--text-secondary);
+    font-size: 1.5rem;
+    /* Larger font for these main links */
+    padding: 1rem 0;
+    transition: color 0.3s ease;
+}
+
+.contact-link:hover {
+    color: var(--text-primary);
+}
+
+.contact-link svg {
+    width: 1.5rem;
+    height: 1.5rem;
+    transition: transform 0.3s ease;
+}
+
+.contact-link:hover svg {
+    transform: translateX(5px);
+}

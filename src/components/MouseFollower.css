@@ -1,0 +1,29 @@
+.mouse-follower {
+    position: fixed;
+    width: 400px;
+    height: 400px;
+    background: radial-gradient(circle, rgba(29, 78, 216, 0.15), transparent 70%);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    /* This centers the div on the coordinate */
+    /* We will use `translate(x, y)` in JS which stacks with this transform... wait, no. */
+    /* If JS sets `transform: translate(x, y)`, it overrides this CSS. */
+    /* So we need a wrapper or handle centering in JS. */
+    /* Let's use margin-left/top to center it if we use left/top 0 in JS and translate. */
+    margin-left: -200px;
+    /* half width */
+    margin-top: -200px;
+    /* half height */
+    pointer-events: none;
+    z-index: 35;
+    mix-blend-mode: screen;
+    /* Makes it blend nicely with dark backgrounds */
+    transition: width 0.3s, height 0.3s;
+}
+
+/* Hide on mobile/touch devices */
+@media (hover: none) and (pointer: coarse) {
+    .mouse-follower {
+        display: none;
+    }
+}

@@ -1,0 +1,34 @@
+.work-item {
+    display: flex;
+    flex-direction: column;
+    margin-bottom: 0;
+    gap: 0.5rem;
+}
+
+.work-title {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.work-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.5rem;
+    color: var(--text-secondary);
+    font-size: 1rem;
+    margin: 0;
+}
+
+.work-desc {
+    font-size: 1.125rem;
+    color: var(--text-secondary);
+    line-height: 1.6;
+    margin: 0;
+}
+
+/* Override separator for work section if needed, 
+   but global .separator should work if we just use div className="separator" 
+*/

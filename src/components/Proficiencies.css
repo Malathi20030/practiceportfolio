@@ -1,0 +1,23 @@
+.proficiencies-title {
+    font-size: 2rem;
+    /* 32px base (4xl in tw is 36px, 2rem is 32px) */
+    font-weight: 500;
+    letter-spacing: -0.025em;
+    color: var(--text-primary);
+}
+
+@media (min-width: 768px) {
+    .proficiencies-title {
+        font-size: 3rem;
+    }
+}
+
+/* 5xl */
+@media (min-width: 1024px) {
+    .proficiencies-title {
+        font-size: 3.5rem;
+        /* Reduced from 4.5rem */
+    }
+}
+
+/* 6xl */
